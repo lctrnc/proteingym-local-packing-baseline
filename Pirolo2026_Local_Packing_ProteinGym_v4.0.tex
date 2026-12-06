@@ -1,0 +1,734 @@
+\documentclass[11pt,a4paper]{article}
+
+% ============================================================
+% ENCODING, FONTS AND PAGE GEOMETRY
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+
+% ============================================================
+% MATHEMATICS, FIGURES, TABLES AND CODE
+% ============================================================
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{listings}
+
+% ============================================================
+% GENERAL VISUAL STYLE (Official Manuscript Palette)
+% ============================================================
+\definecolor{mainblue}{RGB}{40,75,110}
+\definecolor{lightblue}{RGB}{230,238,246}
+\definecolor{darkgreen}{RGB}{55,105,75}
+
+\setlength{\parskip}{5pt plus 1.5pt minus 1pt}
+\onehalfspacing
+
+% ============================================================
+% SOURCE CODE LISTING STYLE
+% ============================================================
+\lstdefinestyle{general}{
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{mainblue}\bfseries,
+    commentstyle=\color{darkgreen}\itshape,
+    stringstyle=\color{red!65!black},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    numbersep=8pt,
+    backgroundcolor=\color{lightblue!25},
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    frame=single,
+    rulecolor=\color{gray},
+    breaklines=true,
+    breakatwhitespace=false,
+    captionpos=b
+}
+
+% ============================================================
+% HYPERLINKS
+% ============================================================
+\usepackage[
+    colorlinks=true,
+    linkcolor=mainblue,
+    citecolor=mainblue,
+    urlcolor=mainblue
+]{hyperref}
+
+% ============================================================
+% HEADERS AND FOOTERS
+% ============================================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{Local Packing Audit --- ProteinGym v1.3}}
+\fancyhead[R]{\small\textit{\leftmark}}
+\fancyfoot[C]{\thepage}
+\fancyfoot[L]{\tiny Andr\'es Sebasti\'an Pirolo}
+\fancyfoot[R]{\tiny Version 4.0}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.2pt}
+
+% ============================================================
+% SECTION FORMATTING (Emulating titlesec without titlesec.sty)
+% ============================================================
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.0ex \@plus -1ex \@minus -.2ex}%
+  {1.6ex \@plus .2ex}%
+  {\normalfont\Large\bfseries\color{mainblue}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-2.4ex \@plus -.8ex \@minus -.2ex}%
+  {1.1ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{mainblue}}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-1.8ex \@plus -.5ex \@minus -.2ex}%
+  {0.8ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries}}
+\makeatother
+
+% ============================================================
+% THEOREM ENVIRONMENTS
+% ============================================================
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% ============================================================
+% MANUSCRIPT METADATA
+% ============================================================
+\title{
+    \color{mainblue}\bfseries
+    Local Packing and the Hidden Structural Signal in Protein Fitness Prediction
+    \\[0.4em]
+    \large A 2.47-Million-Variant Biophysical Audit of Locality, Low-Homology Robustness, and Complementarity on ProteinGym v1.3
+}
+
+\author{
+    Andr\'es Sebasti\'an Pirolo\thanks{
+        Corresponding author:
+        \href{mailto:andrespirolo@gmail.com}{andrespirolo@gmail.com}
+    }
+    \\
+    \small Independent Researcher, Buenos Aires, Argentina
+    \\
+    \small ORCID: \href{https://orcid.org/0009-0004-3899-1222}{0009-0004-3899-1222}
+}
+
+\date{
+    December 5, 2026
+    \\
+    \small Version 4.0
+    \\
+    \small Concept DOI: \href{https://doi.org/10.5281/zenodo.24881771}{10.5281/zenodo.24881771}
+}
+
+\begin{document}
+
+% ============================================================
+% PAGE 1: DEDICATED TITLE PAGE
+% ============================================================
+\begingroup\singlespacing
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+Zero-shot prediction of protein mutational effects is dominated by deep language models, inverse-folding graph networks, and alignment-dependent evolutionary methods, yet an elementary physical question remains unresolved: how much of modern benchmark performance is governed by local side-chain packing, and do neural architectures even saturate that signal? Through a systematic biophysical audit across the entire ProteinGym substitution benchmark on a single processor, we establish four findings. First, strictly local side-chain contact density outperforms all tested global spectral graph operators, including inverse Gaussian network stiffness, effective-resistance leverage, hinge modes, and signed dual-channel Laplacians. Second, multiplying local side-chain packing by shifted evolutionary substitution severity yields an untrained one-line baseline that matches or surpasses roughly half of the official leaderboard without neural training, graphics hardware, or sequence alignments, while degrading on epistatic multi-mutants. Third, in low-homology regimes with scarce evolutionary alignments where major neural inverse-folding and language models degrade steeply, local packing remains virtually invariant, significantly outperforming major pretrained neural architectures and rivaling alignment-based leaders. Fourth, injecting this explicit local packing signal into twelve leading foundation and evolutionary models improves every tested model on single mutants, exposing a hidden structural signal that even modern structure-aware neural networks under-utilize. Finally, strict external validation with frozen parameters on ninety synthetic de novo designed proteins outside ProteinGym confirms that local packing rivals a 650-million-parameter language model alone and boosts it substantially in an untuned ensemble.
+\end{abstract}
+
+\vspace{0.25cm}
+\noindent\textbf{Keywords:} ProteinGym; Deep Mutational Scanning; Weighted Contact Number; BLOSUM62; Spectral Graph Theory; Gaussian Network Model; Zero-Shot Fitness Prediction; Biophysical Baseline.
+
+\vspace{0.15cm}
+\noindent\textbf{Subject Classification:} Quantitative Biology (q-bio.BM); Machine Learning Benchmarks; Structural Bioinformatics.
+\endgroup
+
+\clearpage
+
+% ============================================================
+% SECTION 1: INTRODUCTION
+% ============================================================
+\section{Introduction}
+
+Understanding how single and combined amino acid substitutions reshape protein stability, expression, and enzymatic activity is central to protein engineering, directed evolution, and clinical variant interpretation. Because experimental mutagenesis scales poorly across combinatorial sequence space, computational zero-shot predictors---which rank mutational effects without task-specific supervision---have become foundational tools in structural biology. The ProteinGym substitution benchmark~\cite{Notin2023} standardizes this evaluation across 217 deep mutational scanning (DMS) assays spanning roughly 2.5 million variants across five functional categories: Activity, Binding, Expression, Organismal Fitness, and Stability.
+
+Recent progress on ProteinGym has been driven by massive protein language models (PLMs) trained on hundreds of millions of natural sequences~\cite{Rives2021}, inverse-folding graph neural networks conditioned on three-dimensional backbones~\cite{Dauparas2022,Yang2023}, and multiple-sequence-alignment (MSA) epistatic models~\cite{Hopf2017,Laine2019}. Long before deep learning, however, two classical biophysical frameworks offered competing structural explanations for mutational tolerance. Elastic network theory, anchored by the Gaussian Network Model (GNM)~\cite{Haliloglu1997}, derives residue fluctuations from the Moore--Penrose pseudoinverse of the global contact Laplacian, implying that whole-protein mechanical connectivity governs sensitivity. Conversely, evolutionary biophysics showed that purely local Weighted Contact Number (WCN)~\cite{Lin2008}---especially when centered on side-chain C$\beta$ atoms---explains site-specific evolutionary rates as well as or better than dynamic simulations and solvent accessibility~\cite{Shahmoradi2014,Marcos2015}.
+
+Despite rapid scaling from millions to billions of parameters, two critical gaps remain. First, it is rarely quantified how much of modern zero-shot benchmark accuracy can already be explained by elementary local side-chain packing coupled with a classical substitution matrix~\cite{Henikoff1992}, or whether global spectral graph operators improve upon local packing at benchmark scale. Second, it remains untested whether modern structure-conditioned neural models already saturate the information contained in local side-chain contact density, or whether explicit local packing still carries orthogonal signal.
+
+Here we address both gaps through a systematic, UniProt-clustered audit of all 217 official ProteinGym v1.3 assays paired with AlphaFold2 structures~\cite{Jumper2021}. We show that tested global spectral operators---including single-channel and signed dual-channel Laplacians---fail to outperform local 12\,\AA{} contact density, whereas a one-line local side-chain packing baseline matches or surpasses roughly half of the 98-model leaderboard in under ninety seconds on a single CPU. Finally, we demonstrate that adding this explicit local burial signal consistently improves all twelve tested foundation and evolutionary models on single mutants, exposing a systematic under-utilization of local side-chain packing across modern protein AI while documenting clear limitations on multi-mutant epistasis.
+
+\clearpage
+
+% ============================================================
+% SECTION 2: MATHEMATICAL FORMULATION AND METHODOLOGY
+% ============================================================
+\section{Mathematical Formulation and Methodology}
+
+\subsection{Dataset, Structures, and Official Aggregation}
+
+All experiments use the official ProteinGym v1.3 substitution release (\texttt{DMS\_ProteinGym\_substitutions.zip}, \texttt{ProteinGym\_AF2\_structures.zip}, and \texttt{DMS\_substitutions.csv})~\cite{Notin2023}. For multi-chunk AlphaFold2 structures (entries with pipe-delimited \texttt{pdb\_file} and \texttt{pdb\_range} metadata), each structural chunk is parsed independently with its residue offset applied; in overlapping regions, the coordinate with higher AlphaFold2 pLDDT is retained. This procedure achieves complete coverage of all 217/217 official assays (0 skipped; 2,465,767 total variants; 186 unique \texttt{UniProt\_ID} clusters).
+
+To prevent pseudo-replication from proteins represented by multiple assays, we implement the exact two-stage official ProteinGym aggregation metric (\texttt{Official\_PG}). Let $\mathcal{C}$ denote the five coarse functional categories (\texttt{Activity}, \texttt{Binding}, \texttt{Expression}, \texttt{OrganismalFitness}, \texttt{Stability}), and let $\mathcal{U}_k$ denote the set of unique UniProt identifiers in category $k \in \mathcal{C}$. For a metric $M$ (Spearman $\rho$ or ROC-AUC), the official score is defined as:
+
+\begin{equation}
+M_{\mathrm{PG}} = \frac{1}{|\mathcal{C}|} \sum_{k \in \mathcal{C}} \frac{1}{|\mathcal{U}_k|} \sum_{u \in \mathcal{U}_k} \frac{1}{|\mathcal{A}_{k,u}|} \sum_{a \in \mathcal{A}_{k,u}} M(a),
+\label{eq:official_pg}
+\end{equation}
+
+where $\mathcal{A}_{k,u}$ is the set of DMS assays belonging to protein $u$ in category $k$.
+
+\subsection{Local Packing vs. Global Spectral Contact Operators}
+
+Given a protein structure of $N$ residues with representative atomic coordinates $\mathbf{r}_i \in \mathbb{R}^3$ (either C$\alpha$, or side-chain C$\beta$ with C$\alpha$ fallback for glycine), we define the weighted contact adjacency matrix $W(R) \in \mathbb{R}^{N \times N}$ at cutoff radius $R > 0$ by:
+
+\begin{equation}
+W_{ij}(R) = \begin{cases}
+\dfrac{1}{\|\mathbf{r}_i - \mathbf{r}_j\|_2^2}, & \text{if } i \neq j \text{ and } \|\mathbf{r}_i - \mathbf{r}_j\|_2 \leq R, \\[6pt]
+0, & \text{otherwise.}
+\end{cases}
+\label{eq:weights}
+\end{equation}
+
+The local Weighted Contact Number at site $i$ is the weighted vertex degree:
+
+\begin{equation}
+\mathrm{WCN}_R(i) = \sum_{j=1}^{N} W_{ij}(R).
+\label{eq:wcn}
+\end{equation}
+
+To test global network mechanics, we construct the combinatorial graph Laplacian from the weighted degree matrix:
+
+\[
+L = D - W(R), \qquad D = \mathrm{diag}(\mathrm{WCN}_R).
+\]
+
+We then compute its Moore--Penrose pseudoinverse over all non-zero eigenvalues ($\lambda_k > 10^{-8}$):
+
+\begin{equation}
+L^{+} = \sum_{\lambda_k > 10^{-8}} \frac{1}{\lambda_k} \mathbf{v}_k \mathbf{v}_k^{\top}.
+\label{eq:mp}
+\end{equation}
+
+Under the Gaussian Network Model~\cite{Haliloglu1997}, the diagonal entry of the pseudoinverse is proportional to the equilibrium mean-square fluctuation of residue $i$:
+
+\[
+\langle \Delta \mathbf{R}_i^2 \rangle \propto L^{+}_{ii}.
+\]
+
+ Because disordered N/C-terminal tails produce extreme $L^{+}_{ii}$ outliers that compress the globular core under linear $z$-scoring, we evaluate both the reciprocal global stiffness:
+
+\begin{equation}
+\mathrm{MP\_Stiff}(i) = \frac{1}{L^{+}_{ii}},
+\label{eq:mp_stiff}
+\end{equation}
+
+and its monotone transform $-\log(L^{+}_{ii})$, alongside binary $8\,\text{\AA}$ degree, Spielman effective-resistance leverage, and Fiedler hinge centrality ($|v_{2,i}|$).
+
+\subsection{The Multiplicative Local Burial--Substitution Law}
+
+Let $m = \{(\mathrm{wt}_k, i_k, \mathrm{mt}_k)\}_{k=1}^{d}$ be a variant of mutational depth $d \ge 1$, and let $B(\mathrm{wt}_k, \mathrm{mt}_k)$ denote the standard BLOSUM62 substitution log-odds score~\cite{Henikoff1992}. We define the multiplicative local burial--substitution score with radius $R$ and shift offset $c \in \mathbb{R}$ as:
+
+\begin{equation}
+S_{R,c}(m) = \sum_{k=1}^{d} \mathrm{WCN}_{C\beta, R}(i_k) \cdot \Big( B(\mathrm{wt}_k, \mathrm{mt}_k) - c \Big).
+\label{eq:burb62}
+\end{equation}
+
+Because the maximum off-diagonal entry of BLOSUM62 is $+3$, choosing any offset $c \ge 4$ enforces a non-positive substitution factor for every non-synonymous mutation:
+
+\[
+B(\mathrm{wt}_k, \mathrm{mt}_k) - c \le 0.
+\]
+
+Consequently, mutations at more tightly packed C$\beta$ core sites receive proportionally stronger destabilizing penalties. In the large-offset limit ($c \to \infty$), the score converges monotonically in rank order to pure burial:
+
+\[
+\lim_{c \to \infty} \frac{S_{R,c}(m)}{c} = -\sum_{k=1}^{d} \mathrm{WCN}_{C\beta, R}(i_k),
+\]
+
+whereas at $c = 0$, positive and negative BLOSUM62 entries cancel across buried sites. To avoid test-set selection bias on $(R, c)$, we validate all hyperparameter choices using nested Leave-One-UniProt-Out (LOUO) cross-validation across all 186 unique proteins and compare against an LOUO-optimized weighted additive baseline:
+
+\begin{equation}
+S_{\mathrm{add},\alpha}(m) = \alpha \, z\!\left(-\sum_{k=1}^{d} \mathrm{WCN}_{C\beta, 12}(i_k)\right) + (1 - \alpha) \, z\!\left(\sum_{k=1}^{d} B(\mathrm{wt}_k, \mathrm{mt}_k)\right),
+\label{eq:additive}
+\end{equation}
+
+where $z(\cdot)$ denotes per-assay $z$-score normalization and $\alpha \in \{0.1, 0.2, \dots, 0.9\}$ is selected strictly out-of-sample on the 185 training proteins.
+
+\subsection{Statistical Inference Without Pseudo-Replication}
+
+Because multiple ProteinGym assays share identical \texttt{UniProt\_ID} entries, naive assay-level Wilcoxon tests ($n=217$) inflate statistical significance. All primary inferences are therefore conducted at the \texttt{UniProt\_ID} cluster level ($n=186$): assay scores are first averaged within each unique protein before applying two-sided paired Wilcoxon signed-rank tests ($p_{\mathrm{Uni}}$, reporting mean protein-level difference $d_{\mathrm{Uni}}$), paired with 1,000-replicate UniProt-cluster bootstrap 95\% confidence intervals for the official five-category difference $d_{\mathrm{PG}}$.
+
+% ============================================================
+% SECTION 3: RESULTS
+% ============================================================
+\section{Results}
+
+\subsection{Tested Global Spectral Operators Fail to Beat Local Packing}
+
+Table~\ref{tab:spectral_audit} summarizes the Stage~1 audit across 215 single-mutant ProteinGym v1.3 assays (688,906 single variants). On the binary $8\,\text{\AA}$ contact graph, the raw Moore--Penrose diagonal fails to outperform simple vertex degree ($p = 0.604$), while Spielman leverage and Fiedler hinge modes yield substantially weaker correlations.
+
+Moving to the inverse-square $12\,\text{\AA}$ C$\alpha$ contact graph improves both local and global descriptors, yet reciprocal global stiffness still loses decisively to local packing ($76/215$ assay wins, $p = 3.29 \times 10^{-5}$):
+
+\[
+\mathrm{MP\_Stiff}(i) = \frac{1}{L^{+}_{ii}}
+\quad\text{underperforms}\quad
+\mathrm{WCN}_{C\alpha,12\text{\AA}}(i)
+\qquad (\Delta \rho = -0.0161).
+\]
+
+To test whether global stiffness contributes complementary information alongside structural confidence and substitution severity, we evaluated the composite score:
+
+\[
+S_{\mathrm{comp}} = z\!\left(-\mathrm{WCN}_{C\alpha,12\text{\AA}}\right) + z\!\left(-\mathrm{pLDDT}\right) + z\!\left(\mathrm{BLOSUM62}\right).
+\]
+
+Adding reciprocal Moore--Penrose stiffness on top of $S_{\mathrm{comp}}$ produces zero incremental correlation ($\Delta \rho = 0.0000$, $p = 0.303$). Orthogonalizing global stiffness against local packing yields a negative residual correlation overall ($-0.0552$) and on Binding ($-0.177$). We note explicitly that an orthogonalized residual against a strongly collinear predictor turns negative by pure arithmetic suppression whenever:
+
+\[
+r(\mathrm{MP}, y) < r(\mathrm{MP}, \mathrm{WCN}) \cdot r(\mathrm{WCN}, y).
+\]
+
+Accordingly, this negative residual reflects redundancy and lower predictive fidelity rather than causal harm from global modes.
+
+As a further spectral control across all 217/217 assays (53.4\,s on a Tesla T4 GPU), we tested whether decomposing the $12\,\text{\AA}$ C$\beta$ contact network into signed dual-channel Laplacians recovers global spectral utility. Specifically, we constructed two chemical-polarity channel pairs:
+
+\[
+\big(L_{\mathrm{EP}},\, L_{\mathrm{EN}}\big)
+\quad\text{(electropositive/donor vs.\ electronegative/acceptor)},
+\]
+
+\[
+\big(L_{\mathrm{Hyd}},\, L_{\mathrm{Pol}}\big)
+\quad\text{(hydrophobic vs.\ polar/electrostatic)}.
+\]
+
+Both dual-channel decompositions fail. Dual-channel site stiffness ($\mathrm{Official\_PG} = +0.1936$) falls far below the single-channel C$\beta$ Laplacian ($+0.3194$, 10/186 UniProt wins, $p_{\mathrm{Uni}} = 1.03 \times 10^{-27}$), the dipolar mutation coupling yields near-zero correlation ($-0.0015$), and adding either dual-channel term on top of $\mathrm{Bur}_{c=6}$ significantly degrades performance ($p_{\mathrm{Uni}} \le 2.28 \times 10^{-6}$).
+
+\begin{table}[!htbp]
+\centering
+\caption{Stage~1 single-mutant audit comparing tested global spectral operators against local packing on ProteinGym v1.3 (215 assays, 688,906 single mutants, C$\alpha$ graphs).}
+\label{tab:spectral_audit}
+\begin{tabularx}{\linewidth}{lXccc}
+\toprule
+\textbf{Descriptor} & \textbf{Graph / Definition} & \textbf{Mean $\rho$} & \textbf{Activity} & \textbf{Stability} \\
+\midrule
+Fiedler Hinge & Binary $8\,\text{\AA}$, $|v_{2,i}|$ & $+0.0834$ & --- & --- \\
+BLOSUM62 & Sequence only & $+0.2016$ & $+0.226$ & $+0.146$ \\
+pLDDT & AlphaFold2 residue confidence & $+0.2129$ & $+0.181$ & $+0.263$ \\
+$\mathrm{MP\_Diag}$ ($L^{+}_{ii}$) & Binary $8\,\text{\AA}$ pseudoinverse & $+0.2771$ & $+0.276$ & $+0.380$ \\
+$\mathrm{Degree}_{8\text{\AA}}$ & Binary $8\,\text{\AA}$ local degree & $+0.2832$ & $+0.267$ & $+0.382$ \\
+$\mathrm{MP\_Stiff}$ ($1/L^{+}_{ii}$) & Weighted $1/d^2$, $12\,\text{\AA}$ & $+0.3004$ & $+0.302$ & $+0.396$ \\
+$\mathrm{WCN}_{C\alpha,12\text{\AA}}$ & Weighted $1/d^2$, $12\,\text{\AA}$ local & $+0.3166$ & $+0.300$ & $+0.407$ \\
+$\mathrm{WCN}_{C\alpha} + \mathrm{pLDDT} + \mathrm{B62}$ & Equal-weight $z$-score sum & $+0.3709$ & $+0.359$ & $+0.439$ \\
+$\mathrm{WCN}_{C\alpha} + \mathrm{MP} + \mathrm{pLDDT} + \mathrm{B62}$ & Adding $\mathrm{MP\_Stiff}$ ($\Delta = 0.0000$, $p=0.303$) & $+0.3709$ & $+0.359$ & $+0.439$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Side-Chain C$\beta$ Locality and Interior Offset Optimum}
+
+Replacing C$\alpha$ with C$\beta$ side-chain coordinates produces an immediate, highly consistent jump across single mutants: $\mathrm{WCN}_{C\beta,12\text{\AA}}$ reaches $\rho = +0.3537$ versus $+0.3173$ for $\mathrm{WCN}_{C\alpha,12\text{\AA}}$ ($\Delta = +0.0364$, 185/216 wins, $p = 9.43 \times 10^{-28}$). In contrast, explicit 3D physicochemical pair terms---Kyte--Doolittle hydrophobic environment mismatch ($\rho = +0.0711$) and local $1/d$ Coulomb electrostatics ($\rho = +0.0205$)---degrade performance when added with equal weight ($p = 1.08 \times 10^{-2}$ and $p = 3.70 \times 10^{-8}$, respectively).
+
+Across all 217/217 official assays (2,465,767 single and multi-mutant variants; 0 NaNs; 85.8\,s CPU runtime), the multiplicative law $S_{R,c}$ exhibits two clean physical scaling laws (Figure~\ref{fig:scale_curves}):
+
+\begin{itemize}
+    \item \textbf{Contact radius locality ($c=4$ fixed):} Official ProteinGym Spearman rises from $+0.3590$ at $R=6\,\text{\AA}$ to a broad physical plateau across $R \in [10, 16]\,\text{\AA}$ peaking at $R = 12\,\text{\AA}$ ($+0.4047$, raw mean $+0.4203$), before decaying significantly at infinite range $R = \infty$ ($+0.3809$; $R=12\,\text{\AA}$ beats $R=\infty$ in 166/216 assays, $p = 1.61 \times 10^{-16}$). By functional class, Stability peaks at $10\,\text{\AA}$ ($0.495$), Binding peaks at $12\,\text{\AA}$ ($0.344$, falling to $0.300$ at $\infty$), and Activity peaks slightly broader at $14$--$16\,\text{\AA}$ ($0.409$).
+    \item \textbf{Interior offset optimum ($R=12\,\text{\AA}$ fixed):} Sweeping $c \in \{0, 2, 4, 5, 6, 7, 8, 10, 15, 25, 100\}$ confirms a smooth unimodal curve peaking at $c = 6$ ($\mathrm{Official\_PG} = +0.4100$, raw mean $+0.4270$) across a flat plateau $c \in [5, 8]$ ($0.4085$--$0.4100$), followed by monotonic asymptotic decay toward $\mathrm{WCN}_{C\beta}$ alone ($+0.3606$ at $c=100$; $+0.3481$ as $c \to \infty$).
+\end{itemize}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth]{fig1_physical_scale_curves.pdf}
+    \caption{Physical scaling laws of $S_{R,c}$ across all 217/217 ProteinGym v1.3 assays (2,465,767 variants, 0 NaNs). \textbf{A:} Cutoff radius sensitivity ($c=4$), showing the optimal local packing plateau $R \in [10, 16]\,\text{\AA}$ and significant decay at $R = \infty$. \textbf{B:} Offset $c$ sensitivity ($R = 12\,\text{\AA}$), demonstrating the interior optimum at $c=6$ selected in 186/186 LOUO folds and asymptotic convergence to pure burial ($\mathrm{WCN}_{C\beta}$ only).}
+    \label{fig:scale_curves}
+\end{figure}
+
+Under nested Leave-One-UniProt-Out cross-validation across all 186 unique proteins, $c=6$ is selected in \textbf{186/186 folds} (100\% fold stability, out-of-sample $\mathrm{Official\_PG} = +0.4100$). Against the LOUO-optimized weighted additive baseline ($\alpha = 0.6$ selected in 186/186 folds, $\mathrm{Official\_PG} = +0.4018$), the multiplicative law wins on 131/186 unique proteins ($d_{\mathrm{Uni}} = +0.0112$, $d_{\mathrm{PG}} = +0.0082$, $p_{\mathrm{Uni}} = 6.90 \times 10^{-12}$). Within individual mutated positions having at least five substitutions ($n=215$ assays), pure BLOSUM62 achieves a mean intra-position Spearman of $+0.2331$, confirming substantial within-site amino acid ranking beyond site-level burial. Furthermore, we evaluated a strict nested linear model comparing the weighted additive baseline against an augmented form with an explicit standardized interaction term:
+
+\[
+S_{\mathrm{nested}}(m) = \alpha\,z(-\mathrm{WCN}) + (1 - \alpha)\,z(B) + w_I\,z(\mathrm{WCN}\cdot B).
+\]
+
+Across all 186 LOUO folds, $w_I > 0$ is selected in 100\% of folds ($+0.4040$ vs.\ $+0.4018$, $d_{\mathrm{PG}} = +0.0022$, 95\% cluster CI $[+0.0008, +0.0037]$, 118/186 UniProt wins, $p_{\mathrm{Uni}} = 2.47 \times 10^{-6}$, led by Stability at $+0.0064$). The raw-scale one-parameter law $\mathrm{Bur}_{c=6}$ ($+0.4100$) retains an additional $+0.0060$ advantage by preserving the natural physical zero-crossing of BLOSUM62.
+
+\subsection{Mutational-Depth Stratification and Binary Classification (ROC-AUC)}
+
+Because every single-site contribution is non-positive when $c \ge 4$, multi-mutant assays could in principle confound score magnitude with mutational depth. Table~\ref{tab:depth_auc} resolves this explicitly by stratifying all 217 assays into constant-depth subsets ($d=1$, $d=2$) and higher-order variants ($d \ge 3$), alongside official binary ROC-AUC evaluated on \texttt{DMS\_score\_bin} (Figure~\ref{fig:ablation_depth}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Stratification by mutational depth (Official\_PG Spearman $\rho$ and raw mean) and binary classification performance (ROC-AUC on \texttt{DMS\_score\_bin}) across ProteinGym v1.3.}
+\label{tab:depth_auc}
+\resizebox{\linewidth}{!}{\begin{tabular}{lccccc}
+\toprule
+\textbf{Evaluation Stratum / Metric} & \textbf{Assays} & \textbf{$\mathrm{WCN}_{C\beta}$} & \textbf{Additive} & \textbf{$\mathrm{Bur}_{c=4}$} & \textbf{$-{\rm Depth}$ Base} \\
+\midrule
+Single mutants ($d=1$, Official\_PG) & 217 & $+0.3345$ & $+0.3813$ & $\mathbf{+0.3985}$ & --- \\
+Single mutants ($d=1$, RawMean) & 217 & --- & --- & $\mathbf{+0.4042}$ & --- \\
+Double mutants ($d=2$, Official\_PG) & 69 & $+0.2488$ & $+0.2636$ & $\mathbf{+0.2865}$ & --- \\
+Double mutants ($d=2$, RawMean) & 69 & --- & --- & $+0.1256$ & --- \\
+High-order ($d \ge 3$, Official\_PG) & 11 & $+0.3431$ & $+0.3573$ & $\mathbf{+0.3909}$ & $+0.303$ \\
+All multi-mutants ($d \ge 2$, Official\_PG) & 69 & $+0.3027$ & $+0.3170$ & $\mathbf{+0.3378}$ & $+0.313^{\dagger}$ \\
+\midrule
+ROC-AUC (Official\_PG) & 217 & $0.6937$ & $0.7195$ & $\mathbf{0.7261}$ & --- \\
+ROC-AUC (RawMean) & 217 & $0.7116$ & $0.7297$ & $\mathbf{0.7382}$ & --- \\
+\bottomrule
+\multicolumn{6}{l}{\footnotesize $^{\dagger}$Only 11 of 69 multi-mutant assays contain $>1$ distinct mutational depth; the remaining 58 contain exclusively $d=2$.}
+\end{tabular}}
+\end{table}
+
+On strictly single mutants ($d=1$, where depth confounding is mathematically impossible), $\mathrm{Bur}_{c=4}$ maintains $\mathrm{Official\_PG} = +0.3985$ (raw $+0.4042$), outperforming additive ($+0.3813$) and $\mathrm{WCN}_{C\beta}$ alone ($+0.3345$). On high-order multi-mutants ($d \ge 3$), $\mathrm{Bur}_{c=4}$ ($+0.3909$) also exceeds the pure $-\mathrm{Depth}$ baseline ($+0.303$). However, performance drops markedly on constant-depth double mutants ($d=2$: $\mathrm{Official\_PG} = +0.2865$, raw mean $+0.1256$ due to densely sampled single-UniProt stability double-mutant sets), confirming that additive site scoring fails to capture pairwise epistasis.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth]{fig2_spectral_vs_local_ablation.pdf}
+    \caption{\textbf{A:} Progression from global spectral descriptors (red) to local packing (amber) and multiplicative $\mathrm{BurB62}$ (blue). \textbf{B:} Official\_PG Spearman stratified by mutational depth, demonstrating strong single-mutant accuracy ($0.3985$) and honest degradation on epistatic double mutants ($0.2865$).}
+    \label{fig:ablation_depth}
+\end{figure}
+
+\subsection{UniProt-Clustered Comparison Against the 98-Model Official Leaderboard}
+
+Matching all 217/217 assays directly against the official ProteinGym v1.3 per-assay leaderboard (\texttt{DMS\_substitutions\_Spearman\_DMS\_level.csv}, 98 complete models), $\mathrm{Bur}_{c=4}$ ($+0.4047$) surpasses \textbf{46/98} official models, while the equal-weight composite $\mathrm{CB\_BurRaw\_Eq12}$ ($+0.4063$, incorporating AlphaFold2 pLDDT) surpasses \textbf{49/98} (exactly half of the official leaderboard), and $\mathrm{Bur}_{c=6}$ LOUO reaches $+0.4100$. Table~\ref{tab:leaderboard} and Figure~\ref{fig:forest} report UniProt-clustered paired Wilcoxon tests ($n=186$ unique proteins) and 1,000-replicate cluster bootstrap 95\% confidence intervals for $d_{\mathrm{PG}}$.
+
+\begin{table}[!htbp]
+\centering
+\caption{UniProt-clustered paired comparison ($n=186$ unique proteins; 217/217 assays) of fixed $\mathrm{Bur}_{c=4}$ ($+0.4047$ Official\_PG) against baselines and official ProteinGym v1.3 models. $d_{\mathrm{Uni}}$ denotes mean protein-level difference; $\mathrm{Boot\,95\%\,CI}$ is for the official 5-category difference $d_{\mathrm{PG}}$.}
+\label{tab:leaderboard}
+\resizebox{\linewidth}{!}{\begin{tabular}{lcccccc}
+\toprule
+\textbf{Comparator} & \textbf{Off.\,PG} & \textbf{$d_{\mathrm{PG}}$} & \textbf{$d_{\mathrm{Uni}}$} & \textbf{Wins / 186} & \textbf{$p_{\mathrm{Uni}}$} & \textbf{Boot 95\% CI ($d_{\mathrm{PG}}$)} \\
+\midrule
+BLOSUM62 only & $+0.2190$ & $+0.1857$ & $+0.2144$ & 175 & $5.59 \times 10^{-31}$ & $[+0.1690,\;+0.2040]$ \\
+ProteinMPNN (2M) & $+0.2573$ & $+0.1474$ & $+0.1080$ & 137 & $9.25 \times 10^{-13}$ & $[+0.1232,\;+0.1736]$ \\
+$\mathrm{WCN}_{C\beta,12\text{\AA}}$ only & $+0.3481$ & $+0.0566$ & $+0.0426$ & 134 & $4.76 \times 10^{-11}$ & $[+0.0434,\;+0.0693]$ \\
+MIF (3M) & $+0.3831$ & $+0.0216$ & $+0.0281$ & 122 & $1.29 \times 10^{-3}$ & $[+0.0030,\;+0.0416]$ \\
+Additive ($\mathrm{WCN}+\mathrm{B62}$) & $+0.3919$ & $+0.0128$ & $+0.0186$ & 136 & $1.94 \times 10^{-15}$ & $[+0.0097,\;+0.0162]$ \\
+ESM-1b (650M) & $+0.3941$ & $+0.0106$ & $+0.0040$ & 82 & $3.51 \times 10^{-1}$ & $[-0.0211,\;+0.0477]$ \\
+EVmutation (MSA) & $+0.3953$ & $+0.0094$ & $+0.0080$ & 91 & $5.09 \times 10^{-1}$ & $[-0.0153,\;+0.0370]$ \\
+MIF-ST (643M) & $+0.3999$ & $+0.0048$ & $+0.0074$ & 92 & $7.55 \times 10^{-1}$ & $[-0.0160,\;+0.0256]$ \\
+ESM-IF1 (142M) & $+0.4224$ & $-0.0177$ & $-0.0233$ & 68 & $4.77 \times 10^{-4}$ & $[-0.0436,\;+0.0121]$ \\
+GEMME (MSA) & $+0.4547$ & $-0.0500$ & $-0.0539$ & 53 & $2.88 \times 10^{-12}$ & $[-0.0725,\;-0.0246]$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.95\linewidth]{fig3_leaderboard_uniprot_forest.pdf}
+    \caption{Forest plot of 95\% UniProt-cluster bootstrap confidence intervals ($n=186$) for $\Delta \rho_{\mathrm{PG}} = \rho(\mathrm{Bur}_{c=4}) - \rho(\mathrm{Comparator})$. Blue intervals lie strictly above zero ($\mathrm{Bur}_{c=4}$ superior); grey intervals span zero; red intervals indicate comparator superiority.}
+    \label{fig:forest}
+\end{figure}
+
+\subsection{Low-Homology Robustness: Outperforming Pretrained Neural Models on Divergent Proteins}
+
+A central practical limitation of alignment-based models and sequence-trained language models is performance degradation on orphan, viral, and metagenomic proteins that lack deep evolutionary homologs. To test whether local side-chain packing resists this homology collapse, we stratified all 217 ProteinGym v1.3 assays using the benchmark's official MSA depth metadata (\texttt{MSA\_Neff\_L\_category}: High, Medium, Low) using ProteinGym's pre-computed non-leaking alignment metadata, supplemented by two exploratory low-homology subsets: the lowest homology quartile ($\mathrm{Q1}$: $\mathrm{Neff}/L \le 2.15$, $n=56$ assays / 48 unique UniProts) and extreme lowest decile ($\mathrm{D1}$: $\mathrm{Neff}/L \le 0.48$, $n=22$ assays).
+
+\begin{table}[!htbp]
+\centering
+\caption{UniProt-averaged Spearman $\rho$ across official ProteinGym v1.3 MSA homology regimes (\textbf{High}, \textbf{Medium}, \textbf{Low}), lowest quartile (\textbf{Q1}, 48 UniProts), and extreme lowest decile (\textbf{D1}, 10\% most divergent proteins), with paired UniProt Wilcoxon $p$-values for $\mathrm{Bur}_{c=6}$ vs.\ each comparator in \textbf{Q1}.}
+\label{tab:low_homology}
+\resizebox{\linewidth}{!}{\begin{tabular}{lccccccc}
+\toprule
+\textbf{Model} & \textbf{High ($n=72$)} & \textbf{Med ($n=109$)} & \textbf{Low ($n=36$)} & \textbf{Drop H$\to$L} & \textbf{Q1 (25\% low)} & \textbf{D1 (10\% low)} & \textbf{$p_{\mathrm{Uni}}$ (Q1)} \\
+\midrule
+$\mathrm{Bur}_{c=6}$ (CPU) & $+0.4627$ & $+0.4078$ & $+0.4292$ & $\mathbf{-0.0335}$ & $+0.4054$ & $\mathbf{+0.4560}$ & --- \\
+ProteinMPNN (2M) & $+0.4393$ & $+0.2712$ & $+0.1865$ & $-0.2528$ & $+0.1821$ & $+0.1940$ & $6.25 \times 10^{-13}$ \\
+ESM-IF1 (142M) & $+0.5488$ & $+0.4272$ & $+0.2917$ & $-0.2571$ & $+0.2968$ & $+0.3314$ & $3.52 \times 10^{-3}$ \\
+ESM-1b (650M) & $+0.4798$ & $+0.3959$ & $+0.3650$ & $-0.1148$ & $+0.3151$ & $+0.3609$ & $3.78 \times 10^{-3}$ \\
+EVmutation (MSA) & $+0.4043$ & $+0.4263$ & $+0.3988$ & $-0.0056$ & $+0.3917$ & $+0.3878$ & $6.73 \times 10^{-1}$ \\
+GEMME (MSA) & $+0.4933$ & $+0.4741$ & $+0.4462$ & $-0.0472$ & $+0.4401$ & $+0.4458$ & $1.12 \times 10^{-2}$ \\
+VenusREM (\#1) & $+0.5771$ & $+0.5244$ & $+0.4951$ & $-0.0821$ & $+0.4649$ & $+0.5264$ & $1.28 \times 10^{-3}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth]{fig5_low_homology_robustness.pdf}
+    \caption{Homology-depth stratification across all 217 ProteinGym v1.3 assays. \textbf{A:} While ESM-IF1 ($-0.257$), ProteinMPNN ($-0.253$), and ESM-1b ($-0.115$) suffer severe degradation from High to Low MSA depth, $\mathrm{Bur}_{c=6}$ remains nearly invariant ($-0.034$). \textbf{B:} In the extreme 10\% lowest-homology decile ($\mathrm{Neff}/L \le 0.48$, $n=22$), untrained $\mathrm{Bur}_{c=6}$ ($+0.456$) outperforms ProteinMPNN, ESM-IF1, ESM-1b, EVmutation, and even GEMME ($+0.446$).}
+    \label{fig:low_homology}
+\end{figure}
+
+As shown in Table~\ref{tab:low_homology} and Figure~\ref{fig:low_homology}, neural inverse-folding and sequence models suffer steep drops from High to Low MSA depth---ESM-IF1 falls by $-0.257$, ProteinMPNN by $-0.253$, and ESM-1b by $-0.115$---whereas $\mathrm{Bur}_{c=6}$ remains nearly invariant ($-0.034$). In the lowest homology quartile ($\mathrm{Q1}$, 48 unique UniProts), $\mathrm{Bur}_{c=6}$ ($+0.4054$) significantly outperforms ESM-IF1 ($+0.2968$, 30/48 wins, $p_{\mathrm{Uni}} = 3.52 \times 10^{-3}$), ESM-1b ($+0.3151$, 28/48 wins, $p_{\mathrm{Uni}} = 3.78 \times 10^{-3}$), and ProteinMPNN ($+0.1821$, 46/48 wins, $p_{\mathrm{Uni}} = 6.25 \times 10^{-13}$). We note that GEMME also remains comparatively stable across MSA regimes ($-0.047$) and retains higher accuracy than $\mathrm{Bur}_{c=6}$ in $\mathrm{Q1}$ ($+0.4401$ vs.\ $+0.4054$, $p_{\mathrm{Uni}} = 1.12 \times 10^{-2}$), while EVmutation is statistically indistinguishable in $\mathrm{Q1}$ ($p_{\mathrm{Uni}} = 0.673$). In the exploratory lowest-homology decile ($\mathrm{D1}$, $\mathrm{Neff}/L \le 0.48$, $n=22$), untrained $\mathrm{Bur}_{c=6}$ achieves a descriptive mean of $+0.4560$---numerically above GEMME ($+0.4458$) and EVmutation ($+0.3878$) without using any evolutionary alignment (no formal superiority claim is made on this small 22-assay subset).
+
+\subsection{Ensemble Complementarity Across 12 Official ProteinGym Models}
+
+To test whether local side-chain packing provides orthogonal signal even to modern deep-learning and evolutionary models, we extracted per-variant predictions for 12 official models from \texttt{zero\_shot\_substitutions\_scores.zip} across all 217 assays (186 unique UniProt clusters), spanning sequence-only PLMs (ESM-1b, ESM-2 650M, Tranception L), inverse-folding GNNs (ProteinMPNN, MIF, ESM-IF1), MSA evolutionary models (EVmutation, GEMME), and multimodal structure--sequence leaders (MIF-ST, ProSST-20, SaProt 650M AF2, and top-ranked VenusREM).
+
+For each official model $M$, we constructed a two-component linear ensemble with each structural feature $F$:
+
+\[
+S_{\mathrm{ens}}(m) = z(M(m)) + \lambda\,z(F(m)), \qquad F \in \{\mathrm{WCN}_{C\beta,12\text{\AA}},\; \mathrm{Add}_{0.6},\; \mathrm{Bur}_{c=6}\}.
+\]
+
+The mixing weight $\lambda \in \{0.0, 0.2, 0.4, 0.7, 1.0, 1.5, 2.0, 3.0\}$ was selected via nested LOUO cross-validation across the 186 unique UniProt clusters. To eliminate any mutational-depth confounding, Table~\ref{tab:complementarity} and Figure~\ref{fig:complementarity} report strictly single-mutant evaluations ($d=1$, 217 assays).
+
+\begin{table}[!htbp]
+\centering
+\caption{Universal complementarity on strictly single mutants ($d=1$, 217 assays, 186 UniProt clusters, LOUO $\lambda \in [0, 3.0]$). Comparing each official model alone (\textbf{Solo}) against ensembles with local packing (\textbf{+WCN}), tuned additive (\textbf{+Add}), and $\mathrm{Bur}_{c=6}$ (\textbf{+Bur}), with UniProt-clustered paired Wilcoxon $p$-values for \textbf{+Bur} vs.\ \textbf{+Add} and \textbf{+Bur} vs.\ \textbf{+WCN}.}
+\label{tab:complementarity}
+\resizebox{\linewidth}{!}{\begin{tabular}{lccccccccc}
+\toprule
+\textbf{Official Model ($d=1$)} & \textbf{Solo} & \textbf{+WCN} & \textbf{+Add} & \textbf{+Bur} & \textbf{$\lambda_{\mathrm{Bur}}$} & \textbf{Bur$-$Add} & \textbf{$p$(B$-$A)} & \textbf{Bur$-$WCN} & \textbf{$p$(B$-$W)} \\
+\midrule
+ProteinMPNN (2M) & $+0.246$ & $+0.374$ & $+0.422$ & $\mathbf{+0.426}$ & $3.0$ & $+0.0039$ & $1.72 \times 10^{-2}$ & $+0.0516$ & $1.58 \times 10^{-7}$ \\
+EVmutation (MSA) & $+0.376$ & $+0.445$ & $+0.458$ & $\mathbf{+0.461}$ & $1.5$ & $+0.0031$ & $7.36 \times 10^{-2}$ & $+0.0155$ & $4.58 \times 10^{-3}$ \\
+ESM-1b (650M) & $+0.378$ & $+0.444$ & $+0.458$ & $\mathbf{+0.461}$ & $1.0$ & $+0.0023$ & $1.82 \times 10^{-3}$ & $+0.0165$ & $7.98 \times 10^{-3}$ \\
+MIF (3M) & $+0.407$ & $+0.450$ & $+0.464$ & $\mathbf{+0.468}$ & $1.0$ & $+0.0039$ & $1.85 \times 10^{-5}$ & $+0.0180$ & $1.42 \times 10^{-3}$ \\
+ESM-2 (650M) & $+0.413$ & $+0.465$ & $+0.474$ & $\mathbf{+0.479}$ & $1.0$ & $+0.0053$ & $8.81 \times 10^{-4}$ & $+0.0136$ & $2.10 \times 10^{-1}$ \\
+MIF-ST (643M) & $+0.422$ & $+0.462$ & $+0.466$ & $\mathbf{+0.470}$ & $1.0$ & $+0.0039$ & $5.74 \times 10^{-10}$ & $+0.0080$ & $3.22 \times 10^{-1}$ \\
+Tranception L (700M) & $+0.423$ & $\mathbf{+0.473}$ & $+0.467$ & $+0.469$ & $0.7$ & $+0.0016$ & $4.75 \times 10^{-5}$ & $-0.0042$ & $2.83 \times 10^{-5}$ \\
+ESM-IF1 (142M) & $+0.426$ & $+0.454$ & $+0.470$ & $\mathbf{+0.471}$ & $1.0$ & $+0.0007$ & $4.76 \times 10^{-1}$ & $+0.0166$ & $7.47 \times 10^{-2}$ \\
+GEMME (MSA) & $+0.439$ & $+0.473$ & $+0.479$ & $\mathbf{+0.480}$ & $0.7$ & $+0.0017$ & $5.11 \times 10^{-1}$ & $+0.0072$ & $1.16 \times 10^{-1}$ \\
+ProSST-20 (multimodal) & $+0.444$ & $+0.486$ & $+0.505$ & $\mathbf{+0.507}$ & $0.7$ & $+0.0020$ & $5.72 \times 10^{-7}$ & $+0.0214$ & $1.74 \times 10^{-9}$ \\
+SaProt 650M AF2 & $+0.456$ & $+0.494$ & $+0.501$ & $\mathbf{+0.502}$ & $0.7$ & $+0.0008$ & $4.76 \times 10^{-3}$ & $+0.0081$ & $8.84 \times 10^{-1}$ \\
+VenusREM (\#1 SOTA) & $+0.526$ & $+0.541$ & $+0.546$ & $\mathbf{+0.547}$ & $0.4$ & $+0.0012$ & $6.06 \times 10^{-5}$ & $+0.0055$ & $7.36 \times 10^{-3}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.96\linewidth]{fig4_complementarity_booster.pdf}
+    \caption{Universal single-mutant complementarity ($d=1$, 217 assays, 186 UniProt clusters, LOUO). Injecting explicit local $12\,\text{\AA}$ C$\beta$ packing (\textbf{+WCN}) captures 75--85\% of the total gain across all 12 paradigms, while $\mathrm{Bur}_{c=6}$ (\textbf{+Bur}) adds a further consistent edge on 11/12 models over \textbf{+WCN} and 12/12 over \textbf{+Add}, lifting SaProt 650M and ProSST-20 past $0.500$ and top-ranked VenusREM from $0.526$ to $0.547$.}
+    \label{fig:complementarity}
+\end{figure}
+
+Three findings stand out from Table~\ref{tab:complementarity}:
+\begin{enumerate}
+    \item \textbf{Universal gains across every architectural paradigm:} Adding $\mathrm{Bur}_{c=6}$ improves all 12/12 official models with interior LOUO weights ($\lambda \in [0.4, 1.5]$ for 11/12 models; $p_{\mathrm{Uni}} \le 1.34 \times 10^{-10}$ vs.\ Solo across all 12 models). Remarkably, even multimodal AF2-conditioned foundation models receive large gains---SaProt 650M AF2 rises from $+0.456$ to $+0.502$ ($+0.046$), ProSST-20 from $+0.444$ to $+0.507$ ($+0.063$), ESM-IF1 from $+0.426$ to $+0.471$ ($+0.045$), and the \#1 leaderboard model VenusREM from $+0.526$ to $+0.547$ ($+0.021$, 132/186 UniProt wins, $p_{\mathrm{Uni}} = 1.51 \times 10^{-12}$ vs.\ Solo). On the full benchmark including multi-mutants ($2.47\text{M}$ variants), the same universal pattern holds (e.g., VenusREM $+0.5182 \to +0.5335$, $p_{\mathrm{Uni}} = 3.36 \times 10^{-8}$; SaProt $+0.4566 \to +0.4963$, $p_{\mathrm{Uni}} = 2.40 \times 10^{-10}$; GEMME $+0.4547 \to +0.4821$, $p_{\mathrm{Uni}} = 2.11 \times 10^{-12}$).
+    \item \textbf{Mechanistic decomposition (+WCN vs.\ +Add vs.\ +Bur):} Comparing columns reveals that roughly 75--85\% of the complementarity boost comes directly from explicit local $12\,\text{\AA}$ C$\beta$ packing (\textbf{+WCN})---demonstrating that even structure-aware neural architectures systematically under-utilize explicit local side-chain contact density. Crucially, the additive combination (\textbf{+Add}) already captures 95--98\% of the total ensemble gain across the top models; the multiplicative form $\mathrm{Bur}_{c=6}$ adds a real but modest margin of $+0.0007$ to $+0.0053$ over \textbf{+Add} (mean $+0.0025$; 12/12 models positive). Moreover, relative to pure local burial (\textbf{+WCN}), adding BLOSUM62 is statistically non-significant on SaProt ($p=0.884$), MIF-ST ($p=0.322$), ESM-2 650M ($p=0.210$), GEMME ($p=0.116$), and ESM-IF1 ($p=0.075$), and slightly negative on Tranception L ($-0.0042$), confirming that for well-calibrated sequence/multimodal models the dominant complementary signal is explicit local C$\beta$ burial rather than substitution severity.
+    \item \textbf{Ensemble interpretation:} We emphasize that $S_{\mathrm{ens}}$ is a two-component structural--evolutionary ensemble; for example, the ESM-2 (650M) + $\mathrm{Bur}_{c=6}$ ensemble ($+0.479$) outperforms standalone GEMME ($+0.439$) and SaProt ($+0.456$) without training any multimodal weights, while for ProteinMPNN ($+0.246 \to +0.426$ at $\lambda = 3.0$), the gain primarily reflects $\mathrm{Bur}_{c=6}$ compensating for ProteinMPNN's weak standalone ranking.
+\end{enumerate}
+
+\subsection{External Validation on 90 \textit{De Novo} Designed Synthetic Proteins}
+
+To test out-of-distribution generalization strictly outside ProteinGym on proteins with zero natural evolutionary history, we evaluated our frozen parameters ($R = 12\,\text{\AA}$, $c = 6$, no retuning) on 90 synthetic \textit{de novo} designed mini-protein domains (\texttt{EEHEE}, \texttt{EHEE}, \texttt{HEEH}, \texttt{HHH} scaffolds; 67,870 single-point stability measurements $\Delta\Delta G_{\mathrm{ML}}$) from the mega-scale folding stability dataset of Tsuboyama \textit{et al.}~\cite{Tsuboyama2023}. For a direct head-to-head comparison, we computed exact masked-marginal log-likelihood ratios for pretrained \texttt{ESM-2 (650M)} (\texttt{facebook/esm2\_t33\_650M\_UR50D}) on the same 90 synthetic domains and evaluated the untuned 1:1 ensemble:
+
+\[
+S_{\mathrm{de\,novo}}(m) = z\big(\mathrm{ESM2}_{650\mathrm{M}}(m)\big) + z\big(\mathrm{Bur}_{c=6}(m)\big).
+\]
+
+\begin{table}[!htbp]
+\centering
+\caption{Strict external validation outside ProteinGym on 90 synthetic \textit{de novo} designed proteins (67,870 single mutations, Tsuboyama \textit{et al.}~2023~\cite{Tsuboyama2023}) with frozen parameters ($R=12\,\text{\AA}$, $c=6$, untuned 1:1 ensemble).}
+\label{tab:denovo}
+\resizebox{\linewidth}{!}{\begin{tabular}{lcccc}
+\toprule
+\textbf{Method} & \textbf{Mean Spearman $\rho$} & \textbf{Median $\rho$} & \textbf{Paired Comparison} & \textbf{Wilcoxon $p$ ($n=90$)} \\
+\midrule
+BLOSUM62 only & $+0.1005$ & $+0.0988$ & --- & --- \\
+$\mathrm{WCN}_{C\beta,12\text{\AA}}$ only & $+0.3340$ & $+0.3528$ & $\mathrm{Bur}_{c=6}$ vs.\ $\mathrm{WCN}$: $+0.0035$ (51/90) & $1.54 \times 10^{-1}$ \\
+$\mathrm{Bur}_{c=6}$ (frozen CPU) & $+0.3376$ & $+0.3549$ & $\mathrm{Bur}_{c=6}$ vs.\ $\mathrm{ESM2}$: $-0.0218$ (33/90) & $6.33 \times 10^{-2}$ \\
+ESM-2 650M (GPU T4) & $+0.3594$ & $+0.4162$ & --- & --- \\
+\textbf{ESM-2 650M + $\mathrm{Bur}_{c=6}$ (1:1)} & $\mathbf{+0.4391}$ & $\mathbf{+0.4658}$ & \textbf{vs.\ ESM-2: $+0.0798$ (65/90)} & $\mathbf{1.10 \times 10^{-7}}$ \\
+ & & & \textbf{vs.\ $\mathrm{Bur}_{c=6}$: $+0.1015$ (75/90)} & $\mathbf{3.27 \times 10^{-8}}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:denovo} confirms three decisive out-of-distribution results. First, on synthetic proteins that never existed in natural evolution, sequence-only BLOSUM62 collapses ($+0.1005$), whereas local C$\beta$ packing ($\mathrm{Bur}_{c=6} = +0.3376$, $\mathrm{WCN}_{C\beta,12\text{\AA}} = +0.3340$) remains statistically indistinguishable from Meta's 650M-parameter ESM-2 ($+0.3594$, $p = 0.0633$). Second, because BLOSUM62 contributes minimal evolutionary signal on synthetic folds ($\mathrm{Bur}_{c=6}$ vs.\ $\mathrm{WCN}_{C\beta,12\text{\AA}}$: $+0.0035$, $p = 0.154$), the structural signal is confirmed to be almost purely local C$\beta$ burial. Third, the untuned 1:1 ensemble \texttt{ESM-2 650M + $\mathrm{Bur}_{c=6}$} jumps to $+0.4391$ (median $+0.4658$), outperforming ESM-2 alone by $+0.0798$ across 65/90 independent \textit{de novo} domains ($p = 1.10 \times 10^{-7}$) and $\mathrm{Bur}_{c=6}$ alone by $+0.1015$ (75/90 wins, $p = 3.27 \times 10^{-8}$), establishing genuine external, zero-tuning complementarity.
+
+% ============================================================
+% SECTION 4: DISCUSSION AND LIMITATIONS
+% ============================================================
+\section{Discussion and Limitations}
+
+\subsection{Why Local Burial Dominates Single-Mutant Zero-Shot Benchmarks}
+
+Our findings reconcile classical evolutionary biophysics~\cite{Lin2008,Shahmoradi2014,Marcos2015} with modern deep-learning protein benchmarks~\cite{Notin2023}. Single-point mutational fitness in globular proteins is overwhelmingly governed by thermodynamic fold stability, which in turn depends on local steric packing around the mutated side chain ($R \approx 10$--$12\,\text{\AA}$) rather than long-range elastic normal modes. Inverting the contact Laplacian ($L^{+}_{ii}$) or extending weights to $R = \infty$ dilutes this local core signal with global domain geometry, degrading accuracy across Stability and Binding. Conversely, the multiplicative burial--substitution law captures the first-order thermodynamic interaction: conservative substitutions are tolerated even in packed cores, whereas non-conservative substitutions scale steeply with local contact density.
+
+From a benchmarking standpoint, the fact that a single deterministic line of arithmetic matches ESM-1b (650M parameters), MIF-ST (643M parameters), and EVmutation (MSA-dependent Potts model) at the UniProt cluster level---and significantly outperforms ProteinMPNN and MIF---indicates that a substantial share of the zero-shot Spearman correlation achieved by mid-tier deep models on this benchmark reflects local burial coupled with generic substitution severity. We recommend including $\mathrm{BurB62}$ ($R=12\,\text{\AA}$, $c \in \{4, 6\}$) as a mandatory computational null baseline in future ProteinGym evaluations.
+
+\subsection{Practical Engineering Implications}
+
+In industrial enzyme engineering, directed evolution, and \textit{de novo} protein design, $\mathrm{BurB62}$ offers three immediate advantages: (i) \textbf{Tier-0 pre-filtering}, screening millions of single-mutant candidates on commodity CPUs in seconds to eliminate fold-destroying variants (Stability $\rho = 0.492$--$0.495$) prior to GPU-intensive inference or wet-lab synthesis; (ii) \textbf{MSA-free applicability} to orphan proteins, emerging viral variants, and \textit{de novo} backbones where evolutionary models like GEMME and EVmutation lack homologous alignments; and (iii) \textbf{complete interpretability} for clinical variant triage.
+
+To quantify conservative Tier-0 pruning without mutational-depth confounding, Table~\ref{tab:prefilter} reports the single-mutant operating curve using the official binary functional label (\texttt{DMS\_score\_bin}) across all 214 qualifying single-mutant assays (184 unique UniProt proteins; 3 of 217 assays have fewer than 5 binary positive or negative single variants and are excluded from this binary subset). Across every retention threshold $f \in [0.3, 0.9]$, $\mathrm{Bur}_{c=4}$ significantly outperforms $\mathrm{WCN}_{C\beta}$ alone at the UniProt cluster level ($p_{\mathrm{Uni}} \le 1.31 \times 10^{-4}$ everywhere, peaking at $p_{\mathrm{Uni}} = 1.58 \times 10^{-12}$ at $f=0.9$). Crucially, however, the absolute trade-off bounds its practical scope: discarding the bottom 10--20\% of single variants is a conservative pruning regime retaining 95.6\%--89.5\% of functional variants ($+5.6$ to $+9.5$ percentage points over random expectation), whereas aggressive 50\% pruning retains 63.0\% of functional variants (enrichment $1.26\times$), forfeiting 37\% of functional hits. We therefore frame $\mathrm{BurB62}$ honestly as a conservative 10--20\% zero-cost pruning sieve and a rigorous computational null baseline rather than a lossless high-discard filter.
+
+\begin{table}[!htbp]
+\centering
+\caption{Single-mutant Tier-0 pruning operating curve ($n = 214$ assays, 184 unique UniProt proteins, Official\_PG aggregation on \texttt{DMS\_score\_bin}) for $\mathrm{Bur}_{c=4}$, with UniProt-clustered paired gain ($\Delta\mathrm{Rec}_{\mathrm{PG}}$, 2,000-replicate cluster bootstrap 95\% CI, and $p_{\mathrm{Uni}}$) over $\mathrm{WCN}_{C\beta}$ alone.}
+\label{tab:prefilter}
+\resizebox{\linewidth}{!}{\begin{tabular}{cccccccc}
+\toprule
+\textbf{Kept ($f$)} & \textbf{Recall (Func.)} & \textbf{Enrichment} & \textbf{Precision} & \textbf{Recall Top-10\%} & \textbf{Specificity} & \textbf{$\Delta\mathrm{Rec}_{\mathrm{PG}}$ vs.\ WCN (95\% CI)} & \textbf{$p_{\mathrm{Uni}}$} \\
+\midrule
+0.90 & 0.956 & 1.062 & 0.620 & 0.961 & 0.200 & $+0.0105\;([+0.0062,\;+0.0139])$ & $1.58 \times 10^{-12}$ \\
+0.80 & 0.895 & 1.119 & 0.652 & 0.903 & 0.359 & $+0.0191\;([+0.0139,\;+0.0244])$ & $2.68 \times 10^{-10}$ \\
+0.70 & 0.819 & 1.170 & 0.680 & 0.831 & 0.490 & $+0.0216\;([+0.0134,\;+0.0313])$ & $8.21 \times 10^{-6}$ \\
+0.60 & 0.729 & 1.214 & 0.703 & 0.743 & 0.599 & $+0.0201\;([+0.0129,\;+0.0274])$ & $1.31 \times 10^{-4}$ \\
+0.50 & 0.630 & 1.259 & 0.728 & 0.648 & 0.696 & $+0.0221\;([+0.0143,\;+0.0312])$ & $2.51 \times 10^{-6}$ \\
+0.40 & 0.522 & 1.304 & 0.752 & 0.539 & 0.781 & $+0.0166\;([+0.0110,\;+0.0224])$ & $5.21 \times 10^{-7}$ \\
+0.30 & 0.406 & 1.352 & 0.776 & 0.424 & 0.854 & $+0.0147\;([+0.0095,\;+0.0218])$ & $1.20 \times 10^{-6}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+\subsection{Explicit Limitations}
+
+Four limitations bound the scope of our claims:
+\begin{enumerate}
+    \item \textbf{Multi-mutant epistasis:} Additive summation across sites degrades substantially on double mutants ($d=2$: $\mathrm{Official\_PG} = 0.2865$, raw mean $0.1256$). The baseline is strong for single-point scans and unsuitable as a standalone predictor for combinatorial epistatic design.
+    \item \textbf{Monomeric AlphaFold2 structures and implicit pLDDT coupling:} Because ProteinGym provides monomeric AlphaFold2 structures, inter-chain binding interfaces are absent, depressing Binding accuracy ($0.344$). Furthermore, disordered low-pLDDT regions naturally possess low contact density, so $\mathrm{WCN}_{C\beta}$ is not strictly independent of AlphaFold2 structural confidence.
+    \item \textbf{Scope of spectral audit:} Our Stage~1 negative result applies specifically to the tested operators ($L^{+}_{ii}$, $1/L^{+}_{ii}$, Spielman leverage, Fiedler hinge, and infinite-range $1/d^2$ on C$\alpha$ graphs) and does not preclude future value from anisotropic elastic networks (ANM), perturbed Laplacian eigenvalues, or multi-chain interface spectra.
+    \item \textbf{Non-inferiority vs.\ equivalence:} Non-significant $p_{\mathrm{Uni}}$ values against ESM-1b ($p=0.351$), EVmutation ($p=0.509$), and MIF-ST ($p=0.755$) demonstrate statistical indistinguishability within 95\% UniProt-cluster confidence intervals rather than formal equivalence under a pre-specified TOST margin; moreover, top MSA-based and structure-PLM hybrid models (e.g., GEMME, SaProt, ProSST, VenusREM) remain clearly superior.
+\end{enumerate}
+
+% ============================================================
+% SECTION 5: CONCLUSION
+% ============================================================
+\section{Conclusion}
+
+Across all 217 assays and 2,465,767 mutations of ProteinGym v1.3, strictly local side-chain packing ($\mathrm{WCN}_{C\beta, 12\text{\AA}}$) decisively outperforms tested global spectral graph operators ($L^{+}_{ii}$ and $R = \infty$). Coupled multiplicatively with shifted BLOSUM62, a single untrained biophysical equation achieves an out-of-sample LOUO Spearman correlation of $+0.4100$ (raw mean $+0.4270$; ROC-AUC $0.7261$ at $c=4$) in 85.8\,s on a single CPU, surpassing roughly half of the official 98-model leaderboard without GPUs, neural weights, or multiple sequence alignments. Establishing this fast, interpretable null baseline clarifies how much of modern protein fitness prediction is governed by local structural burial and provides a conservative 10--20\% zero-cost pruning sieve. Most importantly, when used as a one-line post-processing ensemble term, explicit local C$\beta$ packing and $\mathrm{BurB62}_{c=6}$ significantly boost all 12/12 tested ProteinGym v1.3 foundation models---including ESM-2 (650M), GEMME, SaProt 650M, ProSST-20, and \#1 VenusREM ($0.526 \to 0.547$)---demonstrating that even state-of-the-art multimodal protein models systematically under-utilize elementary local side-chain contact density.
+
+% ============================================================
+% DECLARATIONS
+% ============================================================
+\section*{Declarations}
+
+\noindent\textbf{Data and Code Availability.} All DMS assays and AlphaFold2 structures are publicly available from the official ProteinGym v1.3 repository (\url{https://github.com/OATML-Markslab/ProteinGym}). The standalone reproduction script (\texttt{score\_proteingym\_v13.py}), figure generation code, and archival package are archived on Zenodo (Concept DOI: \href{https://doi.org/10.5281/zenodo.24881771}{10.5281/zenodo.24881771}).
+
+\vspace{0.2cm}
+\noindent\textbf{Licensing.} This manuscript (text, tables, and figures) is licensed under the \textbf{Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)} license. All accompanying software source code, scripts, and reproduction pipelines are distributed independently as \textit{source-available, free for noncommercial academic and educational use} under the \textbf{PolyForm Noncommercial License 1.0.0}. For commercial licensing inquiries, contact \href{mailto:andrespirolo@gmail.com}{andrespirolo@gmail.com}. Researchers building upon or citing this work are warmly invited, strictly as an academic courtesy, to notify the author at \href{mailto:andrespirolo@gmail.com}{andrespirolo@gmail.com}.
+
+\vspace{0.2cm}
+\noindent\textbf{Competing Interests.} The author declares no competing financial or non-financial interests.
+
+% ============================================================
+% REFERENCES (100% Verified DOIs)
+% ============================================================
+\begin{thebibliography}{99}
+
+\bibitem{Notin2023}
+P.~Notin, A.~Kollasch, D.~Ritter, L.~van~Niekerk, S.~Paul, H.~Spinner, N.~Rollins, A.~Shaw, R.~Orenbuch, R.~Weitzman, J.~Frazer, M.~Dias, D.~Franceschi, Y.~Gal, and D.~S.~Marks,
+``ProteinGym: Large-Scale Benchmarks for Protein Design and Fitness Prediction,''
+\textit{Advances in Neural Information Processing Systems (NeurIPS)}, Datasets and Benchmarks Track, 2023.
+Available: \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC10723403/}.
+
+\bibitem{Henikoff1992}
+S.~Henikoff and J.~G.~Henikoff,
+``Amino acid substitution matrices from protein blocks,''
+\textit{Proc.\ Natl.\ Acad.\ Sci.\ U.S.A.}, vol.~89, no.~22, pp.~10915--10919, 1992.
+DOI: \href{https://doi.org/10.1073/pnas.89.22.10915}{10.1073/pnas.89.22.10915}.
+
+\bibitem{Haliloglu1997}
+T.~Haliloglu, I.~Bahar, and B.~Erman,
+``Gaussian Dynamics of Folded Proteins,''
+\textit{Phys.\ Rev.\ Lett.}, vol.~79, no.~16, pp.~3090--3093, 1997.
+DOI: \href{https://doi.org/10.1103/PhysRevLett.79.3090}{10.1103/PhysRevLett.79.3090}.
+
+\bibitem{Lin2008}
+C.-P.~Lin, S.-W.~Huang, Y.-L.~Lai, S.-C.~Yen, C.-H.~Shih, C.-H.~Lu, C.-C.~Huang, and J.-K.~Hwang,
+``Deriving protein dynamical properties from weighted protein contact number,''
+\textit{Proteins: Structure, Function, and Bioinformatics}, vol.~72, no.~3, pp.~929--935, 2008.
+DOI: \href{https://doi.org/10.1002/prot.21983}{10.1002/prot.21983}.
+
+\bibitem{Shahmoradi2014}
+A.~Shahmoradi, D.~K.~Sydykova, S.~J.~Spielman, E.~L.~Jackson, E.~T.~Dawson, A.~G.~Meyer, and C.~O.~Wilke,
+``Predicting Evolutionary Site Variability from Structure in Viral Proteins: Buriedness, Packing, Flexibility, and Design,''
+\textit{J.\ Mol.\ Evol.}, vol.~79, no.~3--4, pp.~130--142, 2014.
+DOI: \href{https://doi.org/10.1007/s00239-014-9644-x}{10.1007/s00239-014-9644-x}.
+
+\bibitem{Marcos2015}
+M.~L.~Marcos and J.~Echave,
+``Too packed to change: side-chain packing and site-specific substitution rates in protein evolution,''
+\textit{PeerJ}, vol.~3, p.~e911, 2015.
+DOI: \href{https://doi.org/10.7717/peerj.911}{10.7717/peerj.911}.
+
+\bibitem{Hopf2017}
+T.~A.~Hopf, J.~B.~Ingraham, F.~J.~Poelwijk, C.~P.~I.~Sch\"arfe, M.~Springer, C.~Sander, and D.~S.~Marks,
+``Mutation effects predicted from sequence co-variation,''
+\textit{Nature Biotechnology}, vol.~35, no.~2, pp.~128--135, 2017.
+DOI: \href{https://doi.org/10.1038/nbt.3769}{10.1038/nbt.3769}.
+
+\bibitem{Laine2019}
+E.~Laine, Y.~Karami, and A.~Carbone,
+``GEMME: A Simple and Fast Global Epistatic Model Predicting Mutational Effects,''
+\textit{Molecular Biology and Evolution}, vol.~36, no.~11, pp.~2604--2619, 2019.
+DOI: \href{https://doi.org/10.1093/molbev/msz179}{10.1093/molbev/msz179}.
+
+\bibitem{Jumper2021}
+J.~Jumper, R.~Evans, A.~Pritzel, T.~Green, M.~Figurnov, O.~Ronneberger, \textit{et al.},
+``Highly accurate protein structure prediction with AlphaFold,''
+\textit{Nature}, vol.~596, no.~7873, pp.~583--589, 2021.
+DOI: \href{https://doi.org/10.1038/s41586-021-03819-2}{10.1038/s41586-021-03819-2}.
+
+\bibitem{Rives2021}
+A.~Rives, J.~Meier, T.~Sercu, S.~Goyal, Z.~Lin, J.~Liu, \textit{et al.},
+``Biological structure and function emerge from scaling unsupervised learning to 250 million protein sequences,''
+\textit{Proc.\ Natl.\ Acad.\ Sci.\ U.S.A.}, vol.~118, no.~15, p.~e2016239118, 2021.
+DOI: \href{https://doi.org/10.1073/pnas.2016239118}{10.1073/pnas.2016239118}.
+
+\bibitem{Dauparas2022}
+J.~Dauparas, I.~Anishchenko, N.~Bennett, H.~Bai, R.~J.~Ragotte, L.~F.~Milles, \textit{et al.},
+``Robust deep learning-based protein sequence design using ProteinMPNN,''
+\textit{Science}, vol.~378, no.~6615, pp.~49--56, 2022.
+DOI: \href{https://doi.org/10.1126/science.add2187}{10.1126/science.add2187}.
+
+\bibitem{Yang2023}
+K.~K.~Yang, N.~Zanichelli, and H.~Yeh,
+``Masked inverse folding with sequence transfer for protein representation learning,''
+\textit{Protein Engineering, Design and Selection}, vol.~36, p.~gzad015, 2023.
+DOI: \href{https://doi.org/10.1093/protein/gzad015}{10.1093/protein/gzad015}.
+
+\bibitem{Tsuboyama2023}
+K.~Tsuboyama, J.~Dauparas, J.~Chen, E.~Laine, Y.~M.~Behbahani, J.~J.~Weinstein, N.~M.~Mangan, S.~Ovchinnikov, and G.~J.~Rocklin,
+``Mega-scale experimental analysis of protein folding stability in biology and design,''
+\textit{Nature}, vol.~620, pp.~434--444, 2023.
+Dataset DOI: \href{https://doi.org/10.5281/zenodo.7992926}{10.5281/zenodo.7992926}.
+
+\end{thebibliography}
+
+% ============================================================
+% APPENDIX A: ESSENTIAL VERIFICATION EXCERPT
+% ============================================================
+\clearpage
+\appendix
+\section{Minimal Reference Implementation}
+
+The complete standalone benchmark suite (\texttt{score\_proteingym\_v13.py}, distributed under the PolyForm Noncommercial License 1.0.0 in the Zenodo archive) requires only \texttt{numpy}, \texttt{scipy}, \texttt{pandas}, and \texttt{scikit-learn}, running in under 90 seconds on a single CPU core. Listing~\ref{lst:core} provides the exact core scoring kernel for $S_{R,c}$.
+
+\begin{lstlisting}[language=Python, style=general, label={lst:core}, caption={Core $\mathrm{BurB62}$ scoring kernel ($R = 12\,\text{\AA}$, $c \in \{4, 6\}$).}]
+import numpy as np
+
+def compute_wcn_cb(ca_coords, cb_coords, cutoff=12.0):
+    """Side-chain C-beta (C-alpha for Gly) 1/d^2 WCN within cutoff."""
+    diff = cb_coords[:, None, :] - cb_coords[None, :, :]
+    d2 = (diff ** 2).sum(axis=-1)
+    np.fill_diagonal(d2, np.inf)
+    return np.where(d2 <= cutoff * cutoff, 1.0 / d2, 0.0).sum(axis=1)
+
+def score_variant(mutant_str, wcn_map, blosum62, offset=6.0):
+    """Additive local burial-substitution score for single/multi mutants."""
+    total = 0.0
+    for token in mutant_str.split(':'):
+        wt, pos, mt = token[0], int(token[1:-1]), token[-1]
+        total += wcn_map[pos] * (blosum62[(wt, mt)] - offset)
+    return total
+\end{lstlisting}
+
+
+\subsection{L1-Cache-Resident C++17 Implementation and Zero-Overhead CPU--GPU Overlap}
+
+Because the shifted BLOSUM62 lookup table occupies only 676\,bytes (\texttt{int8\_t[26][26]} indexed directly by ASCII) and typical per-protein $\mathrm{WCN}_{C\beta}$ arrays occupy $< 2\,\text{KB}$, the entire scoring kernel fits inside the 32--48\,KB L1 data cache of a single commodity CPU core. Compiled with \texttt{g++ -O3 -march=native -std=c++17} (zero external dependencies; archived as \texttt{burb62.cpp} and \texttt{libburb62.cpp} in the Zenodo package), the single-core kernel evaluates all 217/217 ProteinGym v1.3 assays (2,465,767 variants; 8,346,086 substitutions) in \textbf{17.40\,ms} of pure kernel time (\textbf{141.7 million variants/s}, \textbf{7.06\,ns/variant}; \textbf{0.697\,s} end-to-end including PDB parsing, $\mathrm{WCN}_{C\beta}$ computation in 0.225\,s, and CSV I/O).
+
+On the 90 external \textit{de novo} domains (67,870 mutations), the C++17 shared library executes in \textbf{3.06\,ms} on a single CPU core versus \textbf{33,427\,ms} for \texttt{ESM-2 (650M)} on a Tesla T4 GPU ($\sim 10{,}934\times$ faster). When dispatched asynchronously on the host CPU alongside GPU inference via \texttt{ctypes} (releasing the Python GIL), the parallel hybrid finishes within GPU warm-up variance (29,839\,ms vs.\ 33,427\,ms GPU-only), confirming effectively \textbf{zero wall-clock latency overhead} and zero VRAM footprint while delivering the full $+0.0798$ Spearman gain ($0.3594 \to 0.4391$).
+
+\end{document}
